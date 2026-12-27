@@ -1,0 +1,27 @@
+# Environnement virtuel
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Variables confidentielles
+.env
+
+# Base de données locale
+db.sqlite3
+
+# Fichiers envoyés par les utilisateurs
+media/
+
+# Fichiers statiques collectés
+staticfiles/
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
