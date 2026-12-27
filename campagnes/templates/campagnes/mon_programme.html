@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="h3">Mon programme</h1>
+  <p>Statut : <span class="badge bg-secondary">{{ programme.get_statut_display }}</span></p>
+
+  {% if programme.statut == "a_corriger" %}
+    <div class="alert alert-warning">{{ programme.motif_correction }}</div>
+  {% endif %}
+
+  {% if modifiable %}
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" name="brouillon" class="btn btn-outline-primary">Enregistrer</button>
+      <button type="submit" name="soumettre" class="btn btn-primary">Soumettre à validation</button>
+    </form>
+  {% else %}
+    <h2 class="h5">Résumé</h2>
+    <p>{{ programme.resume|linebreaksbr }}</p>
+    <h2 class="h5">Axes</h2>
+    <p>{{ programme.axes|linebreaksbr }}</p>
+    <p>Ce programme n'est plus modifiable.</p>
+  {% endif %}
+{% endblock %}
