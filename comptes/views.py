@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
+from .decorators import admin_required
 
 def connexion(request):
 
@@ -40,3 +41,7 @@ def deconnexion(request):
     logout(request)
     return redirect('comptes:connexion')
 
+
+@admin_required
+def espace_admin(request):
+    return render(request, 'comptes/espace_admin.html')
