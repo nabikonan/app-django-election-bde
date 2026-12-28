@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="h3">Listes candidates</h1>
+
+  {% for programme in programmes %}
+    <div class="card mb-3">
+      <div class="card-body">
+        {% if programme.candidature.logo %}
+          <img src="{{ programme.candidature.logo.url }}" alt="Logo" width="80">
+        {% endif %}
+        <h2 class="h5">{{ programme.candidature.nom }}</h2>
+        <p class="text-muted">{{ programme.candidature.slogan }}</p>
+        <p><strong>Membres :</strong><br>{{ programme.candidature.membres|linebreaksbr }}</p>
+        <p>{{ programme.resume|linebreaksbr }}</p>
+        <p>{{ programme.axes|linebreaksbr }}</p>
+        {% if programme.document_pdf %}
+          <a href="{{ programme.document_pdf.url }}" class="btn btn-outline-primary">Voir le PDF</a>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p>Aucune liste validée pour le moment.</p>
+  {% endfor %}
+{% endblock %}

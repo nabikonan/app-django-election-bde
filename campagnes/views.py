@@ -52,3 +52,7 @@ def mon_programme(request):
         "programme": programme,
         "modifiable": modifiable,
     })
+
+def liste_candidatures(request):
+    programmes = Programme.objects.filter(statut="valide", candidature__statut="validee")
+    return render(request, "campagnes/liste_candidatures.html", {"programmes": programmes})
