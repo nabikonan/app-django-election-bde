@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="h3">Questions à {{ candidature.nom }}</h1>
+
+  {% if user.role == "etudiant" %}
+    <form method="post" class="mb-4">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Envoyer anonymement</button>
+    </form>
+  {% endif %}
+
+  {% for question in reponses %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <p><strong>{{ question.texte }}</strong></p>
+        <p class="mb-0">{{ question.reponse|linebreaksbr }}</p>
+      </div>
+    </div>
+  {% empty %}
+    <p>Aucune réponse pour le moment.</p>
+  {% endfor %}
+{% endblock %}

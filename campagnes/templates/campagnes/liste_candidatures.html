@@ -17,6 +17,7 @@
         {% if programme.document_pdf %}
           <a href="{{ programme.document_pdf.url }}" class="btn btn-outline-primary">Voir le PDF</a>
         {% endif %}
+<a href="{% url 'questions' programme.candidature.id %}" class="btn btn-primary">Poser une question</a>
       </div>
     </div>
   {% empty %}

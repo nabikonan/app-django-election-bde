@@ -1,11 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.core.exceptions import PermissionDenied
 
-from .forms import CandidatureForm, ProgrammeForm
-from .models import Candidature, Programme
+from .forms import CandidatureForm, ProgrammeForm, QuestionForm
+from .models import Candidature, Programme, Question
 
 
 @login_required(login_url="comptes:connexion")
@@ -61,3 +61,27 @@ def mon_programme(request):
 def liste_candidatures(request):
     programmes = Programme.objects.filter(statut="valide", candidature__statut="validee")
     return render(request, "campagnes/liste_candidatures.html", {"programmes": programmes})
+
+
+
+@login_required(login_url="comptes:connexion")
+def questions(request, candidature_id):
+    candidature = get_object_or_404(Candidature, id=candidature_id, statut="validee")
+    form = QuestionForm(request.POST or None)
+
+    if request.method == "POST":
+        if request.user.role != "etudiant":
+            raise PermissionDenied
+        if form.is_valid():
+            question = form.save(commit=False)
+            question.candidature = candidature
+            question.save()
+            messages.success(request, "Question envoyée anonymement.")
+            return redirect("questions", candidature_id=candidature.id)
+
+    reponses = Question.objects.filter(candidature=candidature).exclude(reponse="")
+    return render(request, "campagnes/questions.html", {
+        "candidature": candidature,
+        "form": form,
+        "reponses": reponses,
+    })
