@@ -85,3 +85,21 @@ def questions(request, candidature_id):
         "form": form,
         "reponses": reponses,
     })
+
+
+
+@login_required(login_url="comptes:connexion")
+def mes_questions(request):
+    if request.user.role != "directeur":
+        raise PermissionDenied
+
+    liste = Question.objects.filter(candidature__directeur=request.user).order_by("-id")
+
+    if request.method == "POST":
+        question = get_object_or_404(liste, id=request.POST.get("question_id"))
+        question.reponse = request.POST.get("reponse", "")
+        question.save()
+        messages.success(request, "Réponse enregistrée.")
+        return redirect("mes_questions")
+
+    return render(request, "campagnes/mes_questions.html", {"liste": liste})
