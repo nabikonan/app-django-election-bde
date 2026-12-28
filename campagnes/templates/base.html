@@ -12,7 +12,7 @@
       <a class="navbar-brand" href="{% url 'liste_candidatures' %}">BDE-Vote</a>
       <div class="d-flex gap-3">
         <a class="text-white" href="{% url 'liste_candidatures' %}">Listes</a>
-        {% if user.is_authenticated %}
+        {% if user.role == "directeur" %}
           <a class="text-white" href="{% url 'ma_candidature' %}">Ma candidature</a>
           <a class="text-white" href="{% url 'mon_programme' %}">Mon programme</a>
         {% endif %}
