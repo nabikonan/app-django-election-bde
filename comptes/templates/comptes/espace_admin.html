@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace administrateur</title>
+</head>
+<body>
+
+    <h1>Espace administrateur</h1>
+
+    <h2>Bienvenue {{ user.first_name }} {{ user.last_name }}</h2>
+
+    <a href="{% url 'comptes:tableau_de_bord' %}">
+        Retourner au tableau de bord
+    </a>
+
+    <form method="POST" action="{% url 'comptes:deconnexion' %}">
+        {% csrf_token %}
+        <button type="submit">Se déconnecter</button>
+    </form>
+
+</body>
+</html>
