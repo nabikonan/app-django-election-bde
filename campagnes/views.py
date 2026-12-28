@@ -2,13 +2,16 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.core.exceptions import PermissionDenied
 
 from .forms import CandidatureForm, ProgrammeForm
 from .models import Candidature, Programme
 
 
-@login_required(login_url="/admin/login/")  # temporary, until Adam's login page
+@login_required(login_url="comptes:connexion")
 def ma_candidature(request):
+    if request.user.role != "directeur":
+        raise PermissionDenied
     candidature = Candidature.objects.filter(directeur=request.user).order_by("-id").first()
     form = None
 
@@ -23,8 +26,10 @@ def ma_candidature(request):
 
 
 
-@login_required(login_url="/admin/login/")
+@login_required(login_url="comptes:connexion")
 def mon_programme(request):
+    if request.user.role != "directeur":
+        raise PermissionDenied
     candidature = Candidature.objects.filter(directeur=request.user).order_by("-id").first()
     if not candidature:
         return redirect("ma_candidature")
