@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Candidature, Programme
+from .models import Candidature, Programme, Question
 
 
 class CandidatureAdmin(admin.ModelAdmin):
@@ -17,3 +17,5 @@ class ProgrammeAdmin(admin.ModelAdmin):
 
 admin.site.register(Candidature, CandidatureAdmin)
 admin.site.register(Programme, ProgrammeAdmin)
+
+admin.site.register(Question)

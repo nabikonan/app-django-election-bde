@@ -52,3 +52,14 @@ class Programme(models.Model):
 
     def __str__(self):
         return f"Programme de {self.candidature.nom}"
+
+
+
+class Question(models.Model):
+    candidature = models.ForeignKey(Candidature, on_delete=models.CASCADE)
+    texte = models.TextField(max_length=500)
+    reponse = models.TextField(blank=True)
+    date = models.DateField(auto_now_add=True)
+
+    def __str__(self):
+        return self.texte[:50]
