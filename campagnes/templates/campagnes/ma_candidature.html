@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="h3">Ma candidature</h1>
+  {% if form %}
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
+  {% else %}
+    <p>Aucune liste n'est encore associée à votre compte.</p>
+  {% endif %}
+{% endblock %}
