@@ -1,24 +1,59 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tableau de bord - BDE-Vote</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Tableau de bord</h1>
+{% block content %}
 
-    <h2>Bienvenue {{ user.first_name }} {{ user.last_name }}</h2>
+<h1 class="mb-4">Tableau de bord</h1>
 
-    <p>Matricule : {{ user.matricule }}</p>
-    <p>Filière : {{ user.filiere }}</p>
-    <p>Rôle : {{ user.get_role_display }}</p>
+<div class="card shadow-sm">
+    <div class="card-body">
 
-    <form method="POST" action="{% url 'comptes:deconnexion' %}">
-        {% csrf_token %}
-        <button type="submit">Se déconnecter</button>
-    </form>
+        <h3>Bienvenue {{ user.first_name }} {{ user.last_name }}</h3>
 
-</body>
-</html>
+        <p>Matricule : {{ user.matricule }}</p>
+        <p>Filière : {{ user.filiere }}</p>
+        <p>Rôle : {{ user.get_role_display }}</p>
+
+        <hr>
+
+        {% if user.role == 'admin' %}
+
+            <a href="{% url 'comptes:espace_admin' %}"
+               class="btn btn-primary">
+                Espace administrateur
+            </a>
+
+        {% elif user.role == 'directeur' %}
+
+            <a href="{% url 'ma_candidature' %}"
+               class="btn btn-primary">
+                Ma candidature
+            </a>
+
+            <a href="{% url 'mon_programme' %}"
+               class="btn btn-outline-primary">
+                Mon programme
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'liste_candidatures' %}"
+           class="btn btn-outline-secondary">
+            Consulter les listes
+        </a>
+
+        <form method="POST"
+              action="{% url 'comptes:deconnexion' %}"
+              class="mt-4">
+
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                Se déconnecter
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
