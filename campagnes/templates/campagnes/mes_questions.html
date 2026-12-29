@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="h3">Questions reçues</h1>
+  {% for question in liste %}
+    <form method="post" class="card card-body mb-3">
+      {% csrf_token %}
+      <p><strong>{{ question.texte }}</strong></p>
+      <input type="hidden" name="question_id" value="{{ question.id }}">
+      <textarea name="reponse" class="form-control mb-2" rows="3">{{ question.reponse }}</textarea>
+      <button type="submit" class="btn btn-primary">Répondre</button>
+    </form>
+  {% empty %}
+    <p>Aucune question pour le moment.</p>
+  {% endfor %}
+{% endblock %}
