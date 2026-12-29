@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="mb-4">Importer les étudiants</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <p class="text-muted">
+            Formats acceptés : CSV (UTF-8) et Excel (.xlsx).
+        </p>
+
+        <p>
+            Colonnes obligatoires :
+            <code>matricule, prenom, nom, email, filiere</code>
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ formulaire.as_p }}
+
+            <button type="submit" class="btn btn-primary">
+                Importer
+            </button>
+
+            <a href="{% url 'comptes:espace_admin' %}"
+               class="btn btn-outline-secondary">
+                Retour
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% if resultat %}
+
+    <div class="alert alert-success mt-4">
+
+        <h4>Importation réussie</h4>
+
+        <ul class="mb-0">
+            <li>Comptes créés : {{ resultat.comptes_crees }}</li>
+
+            <li>
+                Nouvelles inscriptions :
+                {{ resultat.inscriptions_creees }}
+            </li>
+
+            <li>
+                Déjà inscrits :
+                {{ resultat.deja_inscrits }}
+            </li>
+        </ul>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

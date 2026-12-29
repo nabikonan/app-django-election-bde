@@ -11,6 +11,10 @@
 
     <h2>Bienvenue {{ user.first_name }} {{ user.last_name }}</h2>
 
+    <a href="{% url 'comptes:import_etudiants' %}" class="btn btn-primary">
+        Importer les étudiants
+    </a>
+
     <a href="{% url 'comptes:tableau_de_bord' %}">
         Retourner au tableau de bord
     </a>
