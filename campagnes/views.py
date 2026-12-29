@@ -95,11 +95,15 @@ def mes_questions(request):
 
     liste = Question.objects.filter(candidature__directeur=request.user).order_by("-id")
 
-    if request.method == "POST":
+        if request.method == "POST":
         question = get_object_or_404(liste, id=request.POST.get("question_id"))
-        question.reponse = request.POST.get("reponse", "")
-        question.save()
-        messages.success(request, "Réponse enregistrée.")
+        reponse = request.POST.get("reponse", "").strip()
+        if reponse:
+            question.reponse = reponse
+            question.save()
+            messages.success(request, "Réponse enregistrée.")
+        else:
+            messages.error(request, "La réponse ne peut pas être vide.")
         return redirect("mes_questions")
 
     return render(request, "campagnes/mes_questions.html", {"liste": liste})
