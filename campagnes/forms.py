@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Candidature, Programme
+from .models import Candidature, Programme, Question
 
 
 class CandidatureForm(forms.ModelForm):
@@ -24,4 +24,14 @@ class ProgrammeForm(forms.ModelForm):
             "resume": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
             "axes": forms.Textarea(attrs={"class": "form-control", "rows": 6}),
             "document_pdf": forms.ClearableFileInput(attrs={"class": "form-control"}),
+        }
+
+
+
+class QuestionForm(forms.ModelForm):
+    class Meta:
+        model = Question
+        fields = ["texte"]
+        widgets = {
+            "texte": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
         }
