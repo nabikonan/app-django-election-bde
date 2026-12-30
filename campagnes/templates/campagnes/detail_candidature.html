@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <a href="{% url 'liste_candidatures' %}" class="btn btn-light shadow-sm">← Retour aux listes</a>
+
+  <div class="card mt-3 overflow-hidden">
+    <div class="entete text-center p-4">
+      {% if programme.candidature.logo %}
+        <img src="{{ programme.candidature.logo.url }}" alt="Logo" height="110" class="mw-100 rounded-3 mb-3">
+      {% endif %}
+      <h1 class="fw-bold">{{ programme.candidature.nom }}</h1>
+      <p class="fst-italic text-muted mb-0">« {{ programme.candidature.slogan }} »</p>
+    </div>
+
+    <div class="card-body px-4 pb-4">
+      <h2 class="rubrique">Résumé</h2>
+      <p>{{ programme.resume|linebreaksbr }}</p>
+      <h2 class="rubrique">Notre mission</h2>
+      <p>{{ programme.mission|linebreaksbr }}</p>
+      <h2 class="rubrique">Nos valeurs</h2>
+      <p>{{ programme.valeurs|linebreaksbr }}</p>
+      <h2 class="rubrique">Notre programme</h2>
+      <p>{{ programme.axes|linebreaksbr }}</p>
+      <h2 class="rubrique">Nos projets</h2>
+      <p>{{ programme.projets|linebreaksbr }}</p>
+      <h2 class="rubrique">Déroulé</h2>
+      <p>{{ programme.deroule|linebreaksbr }}</p>
+      <h2 class="rubrique">Notre équipe</h2>
+      <p>{{ programme.candidature.membres|linebreaksbr }}</p>
+
+      <div class="text-center mt-4">
+        {% if programme.document_pdf %}
+          <a href="{{ programme.document_pdf.url }}" class="btn btn-outline-primary">Voir le PDF</a>
+        {% endif %}
+        <a href="{% url 'questions' programme.candidature.id %}" class="btn btn-primary">Poser une question</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -42,6 +42,10 @@ class Programme(models.Model):
     candidature = models.OneToOneField(Candidature, on_delete=models.CASCADE)
     resume = models.TextField()
     axes = models.TextField()
+    mission = models.TextField(blank=True)
+    valeurs = models.TextField(blank=True)
+    projets = models.TextField(blank=True)
+    deroule = models.TextField("Déroulé", blank=True)
     document_pdf = models.FileField(
         upload_to="programmes/",
         blank=True,

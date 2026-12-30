@@ -8,4 +8,5 @@ urlpatterns = [
     path("", views.liste_candidatures, name="liste_candidatures"),
 path("<int:candidature_id>/questions/", views.questions, name="questions"),
     path("mes-questions/", views.mes_questions, name="mes_questions"),
+    path("<int:candidature_id>/", views.detail_candidature, name="detail_candidature"),
 ]
