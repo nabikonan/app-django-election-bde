@@ -25,6 +25,10 @@ class Utilisateur(AbstractUser):
         default=Role.ETUDIANT
     )
 
+    doit_changer_mdp = models.BooleanField(
+        default=False
+    )
+
     REQUIRED_FIELDS = ['matricule', 'email']
 
     def __str__(self):

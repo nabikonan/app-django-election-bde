@@ -6,6 +6,7 @@ from .models import Utilisateur
 from django.db import transaction
 from django.core.validators import validate_email
 from openpyxl import load_workbook
+import secrets
 
 
 def lire_csv(fichier):
@@ -165,3 +166,25 @@ def importer_etudiants(etudiants, election):
     }
 
 
+def generer_mot_de_passe_temporaire(etudiant):
+
+    if etudiant.role != Utilisateur.Role.ETUDIANT:
+        raise ValidationError(
+            "Ce compte n'est pas un compte étudiant."
+        )
+
+    if etudiant.has_usable_password():
+        raise ValidationError(
+            "Cet étudiant possède déjà un mot de passe."
+        )
+
+    mot_de_passe = secrets.token_urlsafe(12)
+
+    etudiant.set_password(mot_de_passe)
+    etudiant.doit_changer_mdp = True
+
+    etudiant.save(
+        update_fields=['password', 'doit_changer_mdp']
+    )
+
+    return mot_de_passe

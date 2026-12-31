@@ -3,6 +3,8 @@ from django.core.validators import FileExtensionValidator
 
 from elections.models import Election
 
+from django.contrib.auth.forms import PasswordChangeForm
+
 
 class ImportEtudiantsForm(forms.Form):
 
@@ -31,3 +33,17 @@ class ImportEtudiantsForm(forms.Form):
             }
         )
     )
+
+class ChangerMotDePasseForm(PasswordChangeForm):
+
+    def clean_new_password1(self):
+
+        nouveau_mdp = self.cleaned_data.get('new_password1')
+
+        if self.user.check_password(nouveau_mdp):
+            raise forms.ValidationError(
+                "Le nouveau mot de passe doit être différent "
+                "de l'ancien."
+            )
+
+        return nouveau_mdp
