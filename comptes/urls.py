@@ -9,4 +9,6 @@ urlpatterns = [
     path('deconnexion/', views.deconnexion, name='deconnexion'),
     path('administration/', views.espace_admin, name='espace_admin'),
     path('import-etudiants/', views.import_etudiants, name='import_etudiants'),
+    path('changer-mot-de-passe/', views.ChangerMotDePasseView.as_view(), name='changer_mdp'),
+    path('gestion-mots-de-passe/', views.gestion_mdp, name='gestion_mdp'),
 ]
