@@ -1,8 +1,8 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from django.core.exceptions import PermissionDenied
 
 from .forms import CandidatureForm, ProgrammeForm, QuestionForm
 from .models import Candidature, Programme, Question
@@ -12,6 +12,7 @@ from .models import Candidature, Programme, Question
 def ma_candidature(request):
     if request.user.role != "directeur":
         raise PermissionDenied
+
     candidature = Candidature.objects.filter(directeur=request.user).order_by("-id").first()
     form = None
 
@@ -25,11 +26,11 @@ def ma_candidature(request):
     return render(request, "campagnes/ma_candidature.html", {"form": form})
 
 
-
 @login_required(login_url="comptes:connexion")
 def mon_programme(request):
     if request.user.role != "directeur":
         raise PermissionDenied
+
     candidature = Candidature.objects.filter(directeur=request.user).order_by("-id").first()
     if not candidature:
         return redirect("ma_candidature")
@@ -58,10 +59,20 @@ def mon_programme(request):
         "modifiable": modifiable,
     })
 
+
 def liste_candidatures(request):
     programmes = Programme.objects.filter(statut="valide", candidature__statut="validee")
     return render(request, "campagnes/liste_candidatures.html", {"programmes": programmes})
 
+
+def detail_candidature(request, candidature_id):
+    programme = get_object_or_404(
+        Programme,
+        candidature_id=candidature_id,
+        statut="valide",
+        candidature__statut="validee",
+    )
+    return render(request, "campagnes/detail_candidature.html", {"programme": programme})
 
 
 @login_required(login_url="comptes:connexion")
@@ -87,7 +98,6 @@ def questions(request, candidature_id):
     })
 
 
-
 @login_required(login_url="comptes:connexion")
 def mes_questions(request):
     if request.user.role != "directeur":
@@ -97,9 +107,13 @@ def mes_questions(request):
 
     if request.method == "POST":
         question = get_object_or_404(liste, id=request.POST.get("question_id"))
-        question.reponse = request.POST.get("reponse", "")
-        question.save()
-        messages.success(request, "Réponse enregistrée.")
+        reponse = request.POST.get("reponse", "").strip()
+        if reponse:
+            question.reponse = reponse
+            question.save()
+            messages.success(request, "Réponse enregistrée.")
+        else:
+            messages.error(request, "La réponse ne peut pas être vide.")
         return redirect("mes_questions")
 
     return render(request, "campagnes/mes_questions.html", {"liste": liste})

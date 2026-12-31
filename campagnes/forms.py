@@ -15,17 +15,19 @@ class CandidatureForm(forms.ModelForm):
         }
 
 
-
 class ProgrammeForm(forms.ModelForm):
     class Meta:
         model = Programme
-        fields = ["resume", "axes", "document_pdf"]
+        fields = ["resume", "mission", "valeurs", "axes", "projets", "deroule", "document_pdf"]
         widgets = {
-            "resume": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
-            "axes": forms.Textarea(attrs={"class": "form-control", "rows": 6}),
+            "resume": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
+            "mission": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
+            "valeurs": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
+            "axes": forms.Textarea(attrs={"class": "form-control", "rows": 5}),
+            "projets": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
+            "deroule": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
             "document_pdf": forms.ClearableFileInput(attrs={"class": "form-control"}),
         }
-
 
 
 class QuestionForm(forms.ModelForm):
